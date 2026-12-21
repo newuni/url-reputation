@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [v1.14.0] - 2026-12-21
+### Added
+- FeedCache, openphish, dns_sinkhole, keyless urlscan.
+### Fixed
+- URLhaus Auth-Key API (410), OTX 429, DNSBL policy filter, phishtank fallback.
+
 ## [v1.13.0] - 2026-12-21
 ### Changed
 - Require Python 3.11+ (drop EOL 3.9/3.10); CI matrix 3.11-3.14.
@@ -138,6 +144,7 @@ All notable changes to this project are documented here.
 ### Added
 - Initial release.
 
+[v1.14.0]: https://github.com/newuni/url-reputation/compare/v1.13.0...v1.14.0
 [v1.13.0]: https://github.com/newuni/url-reputation/compare/v1.12.0...v1.13.0
 [v1.12.0]: https://github.com/newuni/url-reputation/compare/v1.11.1...v1.12.0
 [v1.11.1]: https://github.com/newuni/url-reputation/compare/v1.11.0...v1.11.1
