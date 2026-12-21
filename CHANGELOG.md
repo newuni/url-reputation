@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [v1.15.0] - 2026-12-21
+### Added
+- source_metadata per source (fetched_at, from_cache, stale, signal_type, confidence)
+- --format csv and --format stix (STIX 2.1 bundle)
+
 ## [v1.14.1] - 2026-12-21
 ### Changed
 - Default (no flags) uses FREE_SOURCES only (openphish, dns_sinkhole, dnsbl, urlscan); keyed sources only via --profile thorough (with keys) or --sources.
@@ -151,6 +156,7 @@ All notable changes to this project are documented here.
 ### Added
 - Initial release.
 
+[v1.15.0]: https://github.com/newuni/url-reputation/compare/v1.14.1...v1.15.0
 [v1.14.1]: https://github.com/newuni/url-reputation/compare/v1.14.0...v1.14.1
 [v1.14.0]: https://github.com/newuni/url-reputation/compare/v1.13.0...v1.14.0
 [v1.13.0]: https://github.com/newuni/url-reputation/compare/v1.12.0...v1.13.0
