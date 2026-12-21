@@ -74,7 +74,7 @@ def builtin_providers() -> dict[str, Provider]:
         "urlscan": _FnProvider(
             "urlscan",
             urlscan.check,
-            lambda: os.getenv("URLSCAN_API_KEY"),
+            lambda: True,
             max_concurrency=1,
             retry_retries=1,
         ),

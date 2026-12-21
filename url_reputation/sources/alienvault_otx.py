@@ -7,6 +7,7 @@ https://otx.alienvault.com/
 import contextlib
 import json
 import os
+import urllib.error
 import urllib.request
 
 from .http_meta import error_meta, response_meta
@@ -71,6 +72,14 @@ def check(url: str, domain: str, timeout: int = 30) -> dict:
         }
 
     except urllib.error.HTTPError as e:
+        if e.code == 429:
+            return {
+                "error": "rate_limited",
+                "rate_limited": True,
+                "retry_after": int(e.headers.get("Retry-After", "0") or 0),
+                "hint": "set OTX_API_KEY",
+                "_http": error_meta(e),
+            }
         if e.code == 404:
             return {"pulse_count": 0, "has_pulses": False, "_http": error_meta(e)}
         return {"error": f"HTTP {e.code}", "_http": error_meta(e)}

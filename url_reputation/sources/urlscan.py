@@ -21,11 +21,10 @@ def check(url: str, domain: str, timeout: int = 30) -> dict:
         dict with scan results including 'malicious', 'score', 'screenshot', etc.
     """
     api_key = os.getenv("URLSCAN_API_KEY")
+    # Keyless: read-only search only, never submit
+    search_result = _search_url(url if api_key else domain, api_key, timeout)
     if not api_key:
-        return {"error": "URLSCAN_API_KEY not set"}
-
-    # First, search for existing scans of this URL
-    search_result = _search_url(url, api_key, timeout)
+        return search_result
 
     if search_result.get("found"):
         return search_result
@@ -34,16 +33,17 @@ def check(url: str, domain: str, timeout: int = 30) -> dict:
     return _submit_scan(url, api_key, timeout)
 
 
-def _search_url(url: str, api_key: str, timeout: int = 30) -> dict:
+def _search_url(url: str, api_key: str | None, timeout: int = 30) -> dict:
     """Search for existing scans of URL."""
     import urllib.parse
 
     encoded_url = urllib.parse.quote(url, safe="")
-    api_url = f"https://urlscan.io/api/v1/search/?q=page.url:{encoded_url}"
+    api_url = f"https://urlscan.io/api/v1/search/?q=domain:{encoded_url}"
 
     try:
         req = urllib.request.Request(api_url)
-        req.add_header("API-Key", api_key)
+        if api_key:
+            req.add_header("API-Key", api_key)
 
         with urllib.request.urlopen(req, timeout=timeout) as response:
             http = response_meta(response)

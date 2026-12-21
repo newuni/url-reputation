@@ -54,61 +54,6 @@ class TestDNSBL(unittest.TestCase):
         self.assertIsInstance(result["listed"], bool)
 
 
-class TestURLhaus(unittest.TestCase):
-    """Tests for URLhaus source."""
-
-    def test_get_domain(self):
-        from url_reputation.sources.urlhaus import _get_domain
-
-        self.assertEqual(_get_domain("https://evil.com/malware.exe"), "evil.com")
-        self.assertEqual(_get_domain("http://test.org:8080/path"), "test.org:8080")
-
-    @patch("url_reputation.sources.urlhaus._fetch_urlhaus_data")
-    def test_check_url_listed(self, mock_fetch):
-        from url_reputation.sources.urlhaus import check
-
-        mock_fetch.return_value = {"urls": ["http://evil.com/malware.exe"], "domains": ["evil.com"]}
-
-        result = check("http://evil.com/malware.exe", "evil.com")
-
-        self.assertTrue(result["listed"])
-        self.assertEqual(result["match_type"], "exact_url")
-
-    @patch("url_reputation.sources.urlhaus._fetch_urlhaus_data")
-    def test_check_domain_listed(self, mock_fetch):
-        from url_reputation.sources.urlhaus import check
-
-        mock_fetch.return_value = {"urls": ["http://evil.com/other.exe"], "domains": ["evil.com"]}
-
-        result = check("http://evil.com/new-path", "evil.com")
-
-        self.assertTrue(result["listed"])
-        self.assertEqual(result["match_type"], "domain")
-
-    @patch("url_reputation.sources.urlhaus._fetch_urlhaus_data")
-    def test_check_not_listed(self, mock_fetch):
-        from url_reputation.sources.urlhaus import check
-
-        mock_fetch.return_value = {
-            "urls": ["http://other.com/malware.exe"],
-            "domains": ["other.com"],
-        }
-
-        result = check("https://clean.com", "clean.com")
-
-        self.assertFalse(result["listed"])
-
-    @patch("url_reputation.sources.urlhaus._fetch_urlhaus_data")
-    def test_check_handles_error(self, mock_fetch):
-        from url_reputation.sources.urlhaus import check
-
-        mock_fetch.return_value = {"error": "Network timeout"}
-
-        result = check("https://example.com", "example.com")
-
-        self.assertIn("error", result)
-
-
 class TestPhishtank(unittest.TestCase):
     """Tests for PhishTank/OpenPhish source."""
 
@@ -199,8 +144,7 @@ class TestURLScan(unittest.TestCase):
 
         result = check("https://example.com", "example.com")
 
-        self.assertIn("error", result)
-        self.assertIn("URLSCAN_API_KEY", result["error"])
+        self.assertIn("found", result)
 
     @patch.dict("os.environ", {"URLSCAN_API_KEY": "k"})
     @patch("url_reputation.sources.urlscan._search_url")

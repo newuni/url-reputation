@@ -316,8 +316,8 @@ class TestCheckUrlReputation(unittest.TestCase):
         # The actual exception handling is tested via integration
 
     def test_free_sources_always_available(self):
-        self.assertIn("urlhaus", FREE_SOURCES)
-        self.assertIn("phishtank", FREE_SOURCES)
+        self.assertNotIn("urlhaus", FREE_SOURCES)
+        self.assertIn("urlscan", FREE_SOURCES)
         self.assertIn("dnsbl", FREE_SOURCES)
 
     def test_all_sources_defined(self):
@@ -357,8 +357,8 @@ class TestApiKeyFiltering(unittest.TestCase):
         self.assertIn("phishtank", source_names)
         self.assertIn("dnsbl", source_names)
         self.assertIn("alienvault_otx", source_names)
+        self.assertIn("urlscan", source_names)
         self.assertNotIn("virustotal", source_names)
-        self.assertNotIn("urlscan", source_names)
 
     @patch.dict("os.environ", {"VIRUSTOTAL_API_KEY": "test-key"})
     def test_virustotal_with_key(self):
