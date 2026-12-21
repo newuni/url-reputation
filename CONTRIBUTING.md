@@ -215,12 +215,13 @@ Example:
 ```python
 from url_reputation.providers.base import Provider
 
+
 class MyProvider(Provider):
     name = "myprovider"
-    
+
     def is_available(self) -> bool:
         return bool(os.getenv("MY_API_KEY"))
-    
+
     async def check(self, indicator: str) -> dict[str, Any]:
         # Implementation here
         return {"listed": False, "details": {}}

@@ -44,11 +44,13 @@ class IndicatorV1:
     canonical: str
     domain: Optional[str] = None
 
+
 @dataclass(frozen=True)
 class SourceResultV1:
     name: str
     status: Literal["ok", "error", "skipped"]
     # ...
+
 
 @dataclass(frozen=True)
 class ResultV1:
