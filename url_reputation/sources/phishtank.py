@@ -76,7 +76,7 @@ def _fetch_phishtank_data(timeout: int = 60) -> dict:
                 urls.add(line.lower())
                 domains.add(_get_domain(line).lower())
 
-        data = {"urls": list(urls), "domains": list(domains), "source": "openphish"}
+        data = {"urls": list(urls), "domains": list(domains), "source": "phishtank"}
         _save_cache(data)
         return data
 
