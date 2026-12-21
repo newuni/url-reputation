@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here.
 
+## [v1.14.1] - 2026-12-21
+### Changed
+- Default (no flags) uses FREE_SOURCES only (openphish, dns_sinkhole, dnsbl, urlscan); keyed sources only via --profile thorough (with keys) or --sources.
+- phishtank out of thorough (manual --sources only).
+### Fixed
+- is_available gating for urlhaus, alienvault_otx, threatfox, dns_sinkhole.
+
 ## [v1.14.0] - 2026-12-21
 ### Added
 - FeedCache, openphish, dns_sinkhole, keyless urlscan.
@@ -144,6 +151,7 @@ All notable changes to this project are documented here.
 ### Added
 - Initial release.
 
+[v1.14.1]: https://github.com/newuni/url-reputation/compare/v1.14.0...v1.14.1
 [v1.14.0]: https://github.com/newuni/url-reputation/compare/v1.13.0...v1.14.0
 [v1.13.0]: https://github.com/newuni/url-reputation/compare/v1.12.0...v1.13.0
 [v1.12.0]: https://github.com/newuni/url-reputation/compare/v1.11.1...v1.12.0
