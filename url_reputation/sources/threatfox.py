@@ -21,9 +21,9 @@ def check(url: str, domain: str, timeout: int = 30) -> Optional[dict[str, Any]]:
     Returns:
         dict with 'listed', 'iocs', 'malware', etc.
     """
-    api_key = os.getenv("THREATFOX_API_KEY")
+    api_key = os.getenv("THREATFOX_API_KEY") or os.getenv("ABUSECH_AUTH_KEY")
     if not api_key:
-        return {"error": "THREATFOX_API_KEY not set"}
+        return {"error": "THREATFOX_API_KEY or ABUSECH_AUTH_KEY not set"}
 
     api_url = "https://threatfox-api.abuse.ch/api/v1/"
 

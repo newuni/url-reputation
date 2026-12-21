@@ -285,6 +285,7 @@ def check_url_reputation(
     cache_path: str | None = None,
     cache_ttl_seconds: int | None = None,
     enrichment_types: list[str] | None = None,
+    only_available: bool = True,
 ) -> dict[str, Any]:
     """Check reputation across multiple sources.
 
@@ -295,10 +296,10 @@ def check_url_reputation(
     domain = indicator.domain or indicator.canonical
 
     if sources is None:
-        sources = list(ALL_SOURCES.keys())
+        sources = list(FREE_SOURCES)
 
     registry = get_default_registry()
-    providers = registry.select(sources, only_available=True)
+    providers = registry.select(sources, only_available=only_available)
     ctx = ProviderContext(timeout=timeout)
 
     # Cache lookup (opt-in)

@@ -299,7 +299,8 @@ class TestCheckUrlReputation(unittest.TestCase):
         mock_urlhaus.check.return_value = {"listed": False}
         mock_dnsbl.check.return_value = {"listed": False}
 
-        result = check_url_reputation("https://example.com", sources=["urlhaus", "dnsbl"])
+        with patch.dict("os.environ", {"URLHAUS_API_KEY": "k"}):
+            result = check_url_reputation("https://example.com", sources=["urlhaus", "dnsbl"])
 
         source_names = [s.get("name") for s in result["sources"]]
         self.assertIn("urlhaus", source_names)
@@ -353,10 +354,10 @@ class TestApiKeyFiltering(unittest.TestCase):
 
         source_names = [s.get("name") for s in result["sources"]]
         # Only free sources should be in results
-        self.assertIn("urlhaus", source_names)
-        self.assertIn("phishtank", source_names)
+        self.assertNotIn("urlhaus", source_names)
+        self.assertNotIn("phishtank", source_names)
         self.assertIn("dnsbl", source_names)
-        self.assertIn("alienvault_otx", source_names)
+        self.assertNotIn("alienvault_otx", source_names)
         self.assertIn("urlscan", source_names)
         self.assertNotIn("virustotal", source_names)
 

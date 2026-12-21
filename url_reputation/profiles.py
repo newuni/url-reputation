@@ -57,7 +57,6 @@ PROFILES: dict[ProfileName, Profile] = {
         providers=[
             # Free
             "urlhaus",
-            "phishtank",
             "dnsbl",
             "openphish",
             "dns_sinkhole",
