@@ -30,7 +30,7 @@ class TestPhishTankFeed(unittest.TestCase):
         with patch.object(ph, "_load_cache", return_value=(None, 0.0)):
             data = ph._fetch_phishtank_data(timeout=2)
 
-        self.assertEqual(data["source"], "openphish")
+        self.assertEqual(data["source"], "phishtank")
         self.assertIn("https://a.test/login", data["urls"])
         self.assertIn("a.test", data["domains"])
 
