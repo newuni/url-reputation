@@ -754,12 +754,13 @@ See detailed comparison: `docs/performance/provider_comparison.md`
 - Local `FeedCache`, keyless sources (`OpenPhish`, `DNS Sinkhole` Quad9/Cloudflare, `URLScan` search), keyless default run
 - Source freshness & confidence metadata (`source_metadata`: `fetched_at`, `from_cache`, `stale`, `signal_type`, `confidence`)
 - IOC export: `--format csv` and `--format stix` (STIX 2.1 bundle)
+- Historical re-scan diff (`--diff`)
 
 ### Next (keyless, CLI-first)
 
 - Source freshness & confidence metadata (`fetched_at`, `from_cache`, `stale`, signal specificity)
 - IOC export: `CSV` and lightweight `STIX 2.1` bundle (today: `pretty`, `json`, `ndjson`, `sarif`, `markdown`, `html`; `ndjson` already covers JSONL)
-- Historical re-scan diff backed by `cache.sqlite` (today: key overwrite, no history)
+- Historical re-scan diff: `--diff` (forces fresh scan, compares against last `scan_history` snapshot in `cache.sqlite`, keeps last 20 per indicator)
 - Benign/allowlist scoring support (e.g. local `Tranco` feed via `FeedCache`)
 
 ### Later (optional / advanced)

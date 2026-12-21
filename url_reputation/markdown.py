@@ -106,6 +106,20 @@ def to_markdown_single(result: dict[str, Any]) -> str:
         out.append(f"| {name} | {status} | {listed_s} | {score_s} | {err} |")
 
     out.append("")
+    if isinstance(result.get("diff"), dict):
+        d = result["diff"]
+        out.append("## Diff")
+        out.append("")
+        if not d.get("has_previous"):
+            out.append("First scan (no previous snapshot)")
+        else:
+            out.append(
+                f"- Previous: {_md_code(d.get('previous_checked_at'))} score {_md_code(d.get('previous_rash_score') if False else d.get('previous_risk_score'))} verdict {_md_code(d.get('previous_verdict'))}"
+            )
+            out.append(f"- Score delta: {_md_code(d.get('score_delta'))}")
+            out.append(f"- Newly listed: {_md_code(','.join(d.get('newly_listed') or []) or '-')}")
+            out.append(f"- Delisted: {_md_code(','.join(d.get('delisted') or []) or '-')}")
+        out.append("")
     return "\n".join(out)
 
 
