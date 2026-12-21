@@ -99,6 +99,12 @@ def main() -> None:
         "--no-cache", action="store_true", help="Disable cache even if --cache is set"
     )
     parser.add_argument(
+        "--diff",
+        action="store_true",
+        default=False,
+        help="Force a fresh scan and compare against the previous snapshot in cache.sqlite",
+    )
+    parser.add_argument(
         "--workers",
         "-w",
         type=int,
@@ -200,6 +206,7 @@ def main() -> None:
             cache=args.cache,
             cache_ttl=args.cache_ttl,
             no_cache=args.no_cache,
+            diff=args.diff,
             max_requests=args.max_requests,
             budget_seconds=args.budget_seconds,
             preserve_order=args.preserve_order,
@@ -261,6 +268,11 @@ def main() -> None:
         # Single URL mode
         cache_path = None
         cache_ttl_seconds = None
+        if args.diff and not args.cache and not args.no_cache:
+            from .cache import default_cache_path, parse_ttl
+
+            cache_path = default_cache_path()
+            cache_ttl_seconds = parse_ttl(args.cache_ttl)
         if args.cache and not args.no_cache:
             from .cache import default_cache_path, parse_ttl
 
@@ -278,6 +290,7 @@ def main() -> None:
                 cache_path=cache_path,
                 cache_ttl_seconds=cache_ttl_seconds,
                 only_available=not bool(args.sources),
+                diff=args.diff,
             )
 
             if enrich_types:
@@ -412,6 +425,7 @@ def run_batch(
     max_requests: int | None = None,
     budget_seconds: float | None = None,
     preserve_order: bool = False,
+    diff: bool = False,
 ) -> Iterator[dict[str, Any]]:
     """Run batch checks with bounded in-flight tasks.
 
@@ -442,6 +456,7 @@ def run_batch(
             cache_path=cache_path,
             cache_ttl_seconds=cache_ttl_seconds,
             only_available=not bool(sources),
+            diff=diff,
         )
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -757,6 +772,24 @@ def print_human_readable(result: dict[str, Any]) -> None:
             table.add_row(source, s_text, detail)
 
         console.print(table)
+        if isinstance(result.get("diff"), dict):
+            d = result["diff"]
+            if not d.get("has_previous"):
+                console.print("Diff: first scan (no previous snapshot)")
+            else:
+                delta = d.get("score_delta")
+                console.print(
+                    f"Diff: {d.get('previous_checked_at')} -> {result.get('checked_at')} "
+                    f"score {d.get('previous_risk_score')} -> {result.get('risk_score')} "
+                    f"({'+' if delta and delta > 0 else ''}{delta}) "
+                    f"{d.get('previous_verdict')} -> {result.get('verdict')}"
+                    + (
+                        f" +{','.join(d.get('newly_listed') or [])}"
+                        if d.get("newly_listed")
+                        else ""
+                    )
+                    + (f" -{','.join(d.get('delisted') or [])}" if d.get("delisted") else "")
+                )
         console.print(f"[dim]Checked at: {result.get('checked_at')}[/dim]")
         return
     except Exception:
