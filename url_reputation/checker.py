@@ -325,6 +325,7 @@ def check_url_reputation(
                     list(cast(list[dict[str, Any]], cached.get("sources") or []))
                 )
             cached.setdefault("canonicalization", _canonicalization_from_cached_result(cached))
+            cached.setdefault("source_metadata", {})
             return cached
 
     results_map: dict[str, dict[str, Any]] = {}
@@ -462,6 +463,12 @@ def check_url_reputation(
     out["reasons"] = agg.reasons
     out["analysis_stats"] = build_analysis_stats(list(cast(list[dict[str, Any]], out["sources"])))
     out["canonicalization"] = build_canonicalization_meta(indicator)
+    from .source_meta import source_metadata
+
+    out["source_metadata"] = {
+        p.name: source_metadata(p.name, results_map.get(p.name) or {}, checked_at=checked_at)
+        for p in providers
+    }
 
     if cache and cache_key:
         cache.set(cache_key, out)

@@ -23,7 +23,9 @@ from .models import IndicatorType
 from .output import (
     exit_code_from_results,
     exit_code_from_verdict,
+    to_csv,
     to_sarif,
+    to_stix,
     worst_verdict,
 )
 from .scoring import aggregate_risk_score
@@ -65,7 +67,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--format",
-        choices=["pretty", "json", "ndjson", "sarif", "markdown", "html"],
+        choices=["pretty", "json", "ndjson", "sarif", "markdown", "html", "csv", "stix"],
         default=None,
         help="Output format (default: pretty; --json is an alias for json)",
     )
@@ -238,6 +240,14 @@ def main() -> None:
             payload = list(results)
             print(json.dumps(to_sarif(payload), indent=2))
             exit_code = exit_code_from_results(payload, fail_on=args.fail_on)
+        elif out_format == "csv":
+            payload = list(results)
+            print(to_csv(payload), end="")
+            exit_code = exit_code_from_results(payload, fail_on=args.fail_on)
+        elif out_format == "stix":
+            payload = list(results)
+            print(json.dumps(to_stix(payload), indent=2))
+            exit_code = exit_code_from_results(payload, fail_on=args.fail_on)
         else:
             payload = list(results)
             if not args.quiet:
@@ -320,6 +330,10 @@ def main() -> None:
                         print(html)
                 elif out_format == "sarif":
                     print(json.dumps(to_sarif([result]), indent=2))
+                elif out_format == "csv":
+                    print(to_csv([result]), end="")
+                elif out_format == "stix":
+                    print(json.dumps(to_stix([result]), indent=2))
                 else:
                     if not args.quiet:
                         if watch_interval:

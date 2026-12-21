@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from urllib.parse import urlparse
 
 from ..feed_cache import FeedCache
@@ -32,6 +33,7 @@ def check(url: str, domain: str, timeout: int = 30, cache: FeedCache | None = No
                 "host_matches_in_feed": host_matches,
                 "stale": snapshot.stale,
                 "from_cache": snapshot.from_cache,
+                "fetched_at": datetime.fromtimestamp(snapshot.fetched_at, UTC).isoformat(),
             },
         }
     except Exception as exc:
