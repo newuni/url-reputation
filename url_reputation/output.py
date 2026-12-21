@@ -178,7 +178,9 @@ def to_stix(results: list[dict[str, Any]]) -> dict[str, Any]:
         conf = 0
         for m in meta.values():
             if isinstance(m, dict):
-                conf = max(conf, {"high": 85, "medium": 60, "low": 30}.get(str(m.get("confidence")), 0))
+                conf = max(
+                    conf, {"high": 85, "medium": 60, "low": 30}.get(str(m.get("confidence")), 0)
+                )
         verdict = r.get("verdict", "ERROR")
         objects.append(
             {
