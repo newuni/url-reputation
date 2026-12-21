@@ -38,7 +38,7 @@ def _search_url(url: str, api_key: str | None, timeout: int = 30) -> dict:
     import urllib.parse
 
     encoded_url = urllib.parse.quote(url, safe="")
-    api_url = f"https://urlscan.io/api/v1/search/?q=page.url:{encoded_url}"
+    api_url = f"https://urlscan.io/api/v1/search/?q=domain:{encoded_url}"
 
     try:
         req = urllib.request.Request(api_url)
