@@ -57,12 +57,26 @@ def builtin_providers() -> dict[str, Provider]:
 
     providers: dict[str, Provider] = {
         # Free sources
-        "urlhaus": _FnProvider("urlhaus", urlhaus.check, max_concurrency=10),
+        "urlhaus": _FnProvider(
+            "urlhaus",
+            urlhaus.check,
+            lambda: (
+                os.getenv("URLHAUS_API_KEY")
+                or os.getenv("ABUSECH_AUTH_KEY")
+                or os.getenv("THREATFOX_API_KEY")
+            ),
+            max_concurrency=10,
+        ),
         "phishtank": _FnProvider("phishtank", phishtank.check, max_concurrency=10),
         "dnsbl": _FnProvider("dnsbl", dnsbl.check, max_concurrency=10),
         "openphish": _FnProvider("openphish", openphish.check, max_concurrency=10),
         "dns_sinkhole": _FnProvider("dns_sinkhole", dns_sinkhole.check, max_concurrency=10),
-        "alienvault_otx": _FnProvider("alienvault_otx", alienvault_otx.check, max_concurrency=5),
+        "alienvault_otx": _FnProvider(
+            "alienvault_otx",
+            alienvault_otx.check,
+            lambda: os.getenv("OTX_API_KEY"),
+            max_concurrency=5,
+        ),
         # API key required
         "virustotal": _FnProvider(
             "virustotal",
@@ -102,7 +116,7 @@ def builtin_providers() -> dict[str, Provider]:
         "threatfox": _FnProvider(
             "threatfox",
             threatfox.check,
-            lambda: os.getenv("THREATFOX_API_KEY"),
+            lambda: os.getenv("THREATFOX_API_KEY") or os.getenv("ABUSECH_AUTH_KEY"),
             max_concurrency=2,
             retry_retries=2,
         ),

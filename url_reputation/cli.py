@@ -267,6 +267,7 @@ def main() -> None:
                 args.timeout,
                 cache_path=cache_path,
                 cache_ttl_seconds=cache_ttl_seconds,
+                only_available=not bool(args.sources),
             )
 
             if enrich_types:
@@ -426,6 +427,7 @@ def run_batch(
             timeout,
             cache_path=cache_path,
             cache_ttl_seconds=cache_ttl_seconds,
+            only_available=not bool(sources),
         )
 
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
