@@ -62,7 +62,7 @@ ALL_SOURCES = {
     "ipqualityscore": ipqualityscore.check,
 }
 
-FREE_SOURCES = ["urlhaus", "phishtank", "dnsbl", "openphish", "dns_sinkhole", "alienvault_otx"]
+FREE_SOURCES = ["openphish", "dns_sinkhole", "dnsbl", "urlscan"]
 
 
 def get_default_registry() -> Registry:

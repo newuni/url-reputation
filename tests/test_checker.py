@@ -316,7 +316,7 @@ class TestCheckUrlReputation(unittest.TestCase):
         # The actual exception handling is tested via integration
 
     def test_free_sources_always_available(self):
-        self.assertIn("urlhaus", FREE_SOURCES)
+        self.assertNotIn("urlhaus", FREE_SOURCES)
         self.assertIn("phishtank", FREE_SOURCES)
         self.assertIn("dnsbl", FREE_SOURCES)
 
