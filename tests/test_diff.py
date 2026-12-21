@@ -47,7 +47,7 @@ def test_markdown_diff_render():
             "verdict": "CLEAN",
             "risk_score": 0,
             "checked_at": "t",
-            "sources": [],
+            "sources": [{"name": "dnsbl", "status": "ok", "listed": False}],
             "diff": {
                 "has_previous": True,
                 "previous_checked_at": "old",
