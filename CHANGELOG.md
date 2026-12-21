@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here.
 
+## [v1.16.0] - 2026-12-21
+### Added
+- scan_history table + --diff (forces fresh scan, compares previous snapshot, keeps last 20)
+- pretty/markdown diff render
+
 ## [v1.15.0] - 2026-12-21
 ### Added
 - source_metadata per source (fetched_at, from_cache, stale, signal_type, confidence)
@@ -156,6 +161,7 @@ All notable changes to this project are documented here.
 ### Added
 - Initial release.
 
+[v1.16.0]: https://github.com/newuni/url-reputation/compare/v1.15.0...v1.16.0
 [v1.15.0]: https://github.com/newuni/url-reputation/compare/v1.14.1...v1.15.0
 [v1.14.1]: https://github.com/newuni/url-reputation/compare/v1.14.0...v1.14.1
 [v1.14.0]: https://github.com/newuni/url-reputation/compare/v1.13.0...v1.14.0
