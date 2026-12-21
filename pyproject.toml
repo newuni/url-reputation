@@ -3,7 +3,7 @@ name = "url-reputation"
 version = "1.12.0"
 description = "Multi-source URL/domain security reputation checker"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
     {name = "newuni"}
@@ -16,8 +16,6 @@ classifiers = [
     "Intended Audience :: System Administrators",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -27,13 +25,13 @@ classifiers = [
 dependencies = [
     "packaging>=24.0",
     "python-dotenv>=1.0.0",
-    "requests>=2.31.0",
+    "requests>=2.33.1",
 ]
 
 [project.optional-dependencies]
 # Full functionality with enrichment
 full = [
-    "dnspython>=2.0.0",
+    "dnspython>=2.9.2",
     "python-whois>=0.8.0",
     "rich>=13.0.0",
 ]
@@ -53,7 +51,7 @@ dev = [
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py311"
 # The legacy `scripts/` folder is not part of the library surface.
 exclude = ["scripts/**"]
 
@@ -71,7 +69,7 @@ ignore = [
 "scripts/**" = ["E501", "S101", "S311"]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.11"
 warn_return_any = true
 warn_unused_ignores = true
 # Tightened level: require explicit Optional[...] for None defaults.

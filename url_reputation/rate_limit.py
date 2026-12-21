@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from typing import Any
 
@@ -39,7 +39,7 @@ class RateLimitInfo:
 
 
 def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _as_int(value: str | None) -> int | None:
@@ -108,8 +108,8 @@ def _parse_retry_after(
     try:
         dt = parsedate_to_datetime(raw_val)
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        reset_at = dt.astimezone(timezone.utc)
+            dt = dt.replace(tzinfo=UTC)
+        reset_at = dt.astimezone(UTC)
         ms = int(max(0.0, (reset_at - now).total_seconds()) * 1000)
         return ms, reset_at
     except Exception:
@@ -166,9 +166,9 @@ def _parse_limit_remaining_reset(
     if reset_val is not None:
         # Heuristic: big numbers are timestamps.
         if reset_val >= 1_000_000_000_000:
-            reset_at = datetime.fromtimestamp(reset_val / 1000.0, tz=timezone.utc)
+            reset_at = datetime.fromtimestamp(reset_val / 1000.0, tz=UTC)
         elif reset_val >= 1_000_000_000:
-            reset_at = datetime.fromtimestamp(reset_val, tz=timezone.utc)
+            reset_at = datetime.fromtimestamp(reset_val, tz=UTC)
         else:
             # delta-seconds
             if reset_val < 0:
@@ -194,8 +194,8 @@ def parse_rate_limit_info(
     if now is None:
         now = _utc_now()
     if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
-    now = now.astimezone(timezone.utc)
+        now = now.replace(tzinfo=UTC)
+    now = now.astimezone(UTC)
 
     raw = _collect_relevant_raw(headers)
 

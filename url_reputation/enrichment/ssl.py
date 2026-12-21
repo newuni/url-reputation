@@ -9,7 +9,7 @@ from __future__ import annotations
 import contextlib
 import socket
 import ssl
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from fnmatch import fnmatch
 from typing import Any, cast
 from urllib.parse import urlparse
@@ -101,7 +101,7 @@ def _probe_tls_version(host: str, port: int, version: object, timeout: int) -> d
             }
     except ssl.SSLError as e:
         return {"supported": False, "error": f"SSL error: {str(e)}"}
-    except socket.timeout:
+    except TimeoutError:
         return {"supported": False, "error": "Connection timeout"}
     except OSError as e:
         return {"supported": False, "error": str(e)}
@@ -279,16 +279,12 @@ class SslCertEnricher(Enricher):
             not_before_raw = cert.get("notBefore")
             not_after_raw = cert.get("notAfter")
             not_before = (
-                datetime.strptime(not_before_raw, "%b %d %H:%M:%S %Y %Z").replace(
-                    tzinfo=timezone.utc
-                )
+                datetime.strptime(not_before_raw, "%b %d %H:%M:%S %Y %Z").replace(tzinfo=UTC)
                 if isinstance(not_before_raw, str)
                 else None
             )
             not_after = (
-                datetime.strptime(not_after_raw, "%b %d %H:%M:%S %Y %Z").replace(
-                    tzinfo=timezone.utc
-                )
+                datetime.strptime(not_after_raw, "%b %d %H:%M:%S %Y %Z").replace(tzinfo=UTC)
                 if isinstance(not_after_raw, str)
                 else None
             )
@@ -296,7 +292,7 @@ class SslCertEnricher(Enricher):
             days_to_expiry = None
             expired = None
             if not_after is not None:
-                delta = not_after - datetime.now(timezone.utc)
+                delta = not_after - datetime.now(UTC)
                 days_to_expiry = int(delta.total_seconds() // 86400)
                 expired = days_to_expiry < 0
 

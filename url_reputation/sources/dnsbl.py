@@ -42,7 +42,7 @@ def _check_dnsbl(query: str, dnsbl: str, timeout: int = 5) -> bool:
     except socket.gaierror:
         # NXDOMAIN = not listed
         return False
-    except socket.timeout:
+    except TimeoutError:
         return False
     except Exception:
         return False
