@@ -317,7 +317,7 @@ class TestCheckUrlReputation(unittest.TestCase):
 
     def test_free_sources_always_available(self):
         self.assertNotIn("urlhaus", FREE_SOURCES)
-        self.assertIn("phishtank", FREE_SOURCES)
+        self.assertIn("urlscan", FREE_SOURCES)
         self.assertIn("dnsbl", FREE_SOURCES)
 
     def test_all_sources_defined(self):
