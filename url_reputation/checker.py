@@ -286,6 +286,7 @@ def check_url_reputation(
     cache_ttl_seconds: int | None = None,
     enrichment_types: list[str] | None = None,
     only_available: bool = True,
+    diff: bool = False,
 ) -> dict[str, Any]:
     """Check reputation across multiple sources.
 
@@ -306,16 +307,19 @@ def check_url_reputation(
     cache = None
     cache_key: str | None = None
     ttl = cache_ttl_seconds
+    previous_snapshot: dict[str, Any] | None = None
     if cache_path and (ttl is not None):
         from .cache import Cache, make_cache_key
 
         cache = Cache(cache_path)
+        if diff:
+            previous_snapshot = cache.get_latest_snapshot(indicator.canonical)
         cache_key = make_cache_key(
             schema_version="1",
             indicator_canonical=indicator.canonical,
             providers=[p.name for p in providers],
         )
-        cached = cache.get(cache_key, ttl_seconds=ttl)
+        cached = None if diff else cache.get(cache_key, ttl_seconds=ttl)
         if cached:
             # Additive fields introduced in newer schema v1 revisions (T19).
             cached.setdefault("score_breakdown", [])
@@ -472,6 +476,12 @@ def check_url_reputation(
 
     if cache and cache_key:
         cache.set(cache_key, out)
+        cache.record_snapshot(indicator.canonical, out)
+
+    if diff:
+        from .diff import compute_diff
+
+        out["diff"] = compute_diff(previous_snapshot, out)
 
     return out
 

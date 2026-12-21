@@ -74,7 +74,60 @@ class Cache:
                 )
                 """
             )
+            con.execute(
+                """
+                CREATE TABLE IF NOT EXISTS scan_history (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    indicator TEXT NOT NULL,
+                    checked_at TEXT NOT NULL,
+                    risk_score INTEGER NOT NULL,
+                    verdict TEXT NOT NULL,
+                    listed_sources TEXT NOT NULL
+                )
+                """
+            )
+            con.execute(
+                "CREATE INDEX IF NOT EXISTS idx_scan_history_indicator ON scan_history (indicator, id DESC)"
+            )
             con.commit()
+
+    def record_snapshot(
+        self, indicator: str, result: dict[str, Any], max_entries: int = 20
+    ) -> None:
+        listed = sorted(
+            s["name"] for s in result.get("sources", []) if isinstance(s, dict) and s.get("listed")
+        )
+        with closing(self._connect()) as con:
+            con.execute(
+                "INSERT INTO scan_history (indicator, checked_at, risk_score, verdict, listed_sources) VALUES (?, ?, ?, ?, ?)",
+                (
+                    indicator,
+                    str(result.get("checked_at", "")),
+                    int(result.get("risk_score", 0) or 0),
+                    str(result.get("verdict", "ERROR")),
+                    json.dumps(listed),
+                ),
+            )
+            con.execute(
+                "DELETE FROM scan_history WHERE indicator = ? AND id NOT IN (SELECT id FROM scan_history WHERE indicator = ? ORDER BY id DESC LIMIT ?)",
+                (indicator, indicator, max_entries),
+            )
+            con.commit()
+
+    def get_latest_snapshot(self, indicator: str) -> dict[str, Any] | None:
+        with closing(self._connect()) as con:
+            row = con.execute(
+                "SELECT checked_at, risk_score, verdict, listed_sources FROM scan_history WHERE indicator = ? ORDER BY id DESC LIMIT 1",
+                (indicator,),
+            ).fetchone()
+        if not row:
+            return None
+        return {
+            "checked_at": row[0],
+            "risk_score": row[1],
+            "verdict": row[2],
+            "listed_sources": json.loads(row[3]),
+        }
 
     def _connect(self) -> sqlite3.Connection:
         return sqlite3.connect(self.path)
