@@ -1,4 +1,5 @@
 """OpenPhish community feed. No API key; URL never leaves the machine."""
+
 from __future__ import annotations
 
 from urllib.parse import urlparse

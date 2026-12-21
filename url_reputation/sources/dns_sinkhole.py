@@ -1,9 +1,9 @@
 """Differential DNS sinkhole: Quad9 9.9.9.9 vs 9.9.9.10, Cloudflare 1.1.1.2."""
+
 from __future__ import annotations
 
 import ipaddress
 from typing import Any
-from urllib.parse import urlparse
 
 
 def _query(resolver: Any, server: str, name: str, rtype: str) -> list[str]:

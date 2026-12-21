@@ -3,6 +3,7 @@
 Independent of cache.sqlite / --cache: a feed should not be fetched on
 every CLI run. Atomic writes, conditional HTTP, stale-on-error.
 """
+
 from __future__ import annotations
 
 import json
@@ -76,9 +77,7 @@ class FeedCache:
                 if getattr(resp, "status", 200) == 304 and cached:
                     return cached
                 body = resp.read().decode()
-                lines = frozenset(
-                    line.strip() for line in body.splitlines() if line.strip()
-                )
+                lines = frozenset(line.strip() for line in body.splitlines() if line.strip())
                 self._write(name, url, lines, resp)
                 return FeedSnapshot(lines, time.time(), False, False)
         except Exception:
@@ -89,9 +88,7 @@ class FeedCache:
     def _write(self, name: str, url: str, lines: frozenset[str], resp: Any) -> None:
         data_path, meta_path = self._paths(name)
         self.cache_dir.mkdir(parents=True, exist_ok=True)
-        with tempfile.NamedTemporaryFile(
-            "w", dir=self.cache_dir, delete=False
-        ) as tmp:
+        with tempfile.NamedTemporaryFile("w", dir=self.cache_dir, delete=False) as tmp:
             tmp.write("\n".join(sorted(lines)))
             tmp_path = tmp.name
         os.replace(tmp_path, data_path)
@@ -102,9 +99,7 @@ class FeedCache:
             "last_modified": resp.headers.get("Last-Modified"),
             "entry_count": len(lines),
         }
-        with tempfile.NamedTemporaryFile(
-            "w", dir=self.cache_dir, delete=False
-        ) as tmp:
+        with tempfile.NamedTemporaryFile("w", dir=self.cache_dir, delete=False) as tmp:
             tmp.write(json.dumps(meta))
             tmp_path = tmp.name
         os.replace(tmp_path, meta_path)
