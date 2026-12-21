@@ -199,8 +199,8 @@ Domain: google.com
 
 📋 Source Results:
 --------------------------------------------------
-  urlhaus: ✅ Clean
-  phishtank: ✅ Clean
+  openphish: ✅ Clean
+  dns_sinkhole: ✅ Clean
   dnsbl: ✅ Clean
 
 ⏱️  Checked at: 2026-01-20T19:13:22.562378+00:00
