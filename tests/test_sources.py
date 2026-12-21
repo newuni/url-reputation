@@ -144,7 +144,7 @@ class TestURLScan(unittest.TestCase):
 
         result = check("https://example.com", "example.com")
 
-        self.assertIn("error", result)
+        self.assertIn("found", result)
         self.assertIn("URLSCAN_API_KEY", result["error"])
 
     @patch.dict("os.environ", {"URLSCAN_API_KEY": "k"})
