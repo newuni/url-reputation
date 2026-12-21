@@ -38,15 +38,13 @@ def _check_dnsbl(query: str, dnsbl: str, timeout: int = 5) -> bool:
     try:
         socket.setdefaulttimeout(timeout)
         ip = socket.gethostbyname(lookup)
-        if ip in (
+        return ip not in (
             "127.255.255.252",
             "127.255.255.254",
             "127.255.255.255",
             "127.0.1.255",
             "127.0.0.1",
-        ):
-            return False
-        return True
+        )
     except socket.gaierror:
         # NXDOMAIN = not listed
         return False

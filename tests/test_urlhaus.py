@@ -21,7 +21,7 @@ def test_urlscan_keyless_search(monkeypatch):
 
     monkeypatch.delenv("URLSCAN_API_KEY", raising=False)
     with (
-        patch.object(us, "_search_url", return_value={"found": True}) as s,
+        patch.object(us, "_search_url", return_value={"found": True}),
         patch.object(us, "_submit_scan") as submit,
     ):
         assert us.check("https://example.com", "example.com")["found"] is True
