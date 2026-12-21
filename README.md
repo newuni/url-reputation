@@ -2,7 +2,7 @@
 
 Multi-source URL/domain security analysis with aggregated risk scoring.
 
-Recommended runtime: **Python 3.14**. The package keeps compatibility with Python 3.9+
+Recommended runtime: **Python 3.14**. The package keeps compatibility with Python 3.11+
 for older environments, but development, CI coverage, releases, and Docker images target 3.14.
 
 ## Features
