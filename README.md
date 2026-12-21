@@ -752,6 +752,8 @@ See detailed comparison: `docs/performance/provider_comparison.md`
 - `analysis_stats` summary (harmless/malicious/suspicious/undetected/timeout)
 - URL canonicalization transparency (submitted vs normalized value)
 - Local `FeedCache`, keyless sources (`OpenPhish`, `DNS Sinkhole` Quad9/Cloudflare, `URLScan` search), keyless default run
+- Source freshness & confidence metadata (`source_metadata`: `fetched_at`, `from_cache`, `stale`, `signal_type`, `confidence`)
+- IOC export: `--format csv` and `--format stix` (STIX 2.1 bundle)
 
 ### Next (keyless, CLI-first)
 
