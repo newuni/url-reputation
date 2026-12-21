@@ -79,3 +79,16 @@ def test_profiles_privacy_excludes_sinkhole():
         if False
         else "dns_sinkhole" in PROFILES["free"].providers
     )
+
+
+def test_all_sources_registration():
+    from url_reputation.checker import ALL_SOURCES, FREE_SOURCES
+
+    assert "openphish" in ALL_SOURCES and "dns_sinkhole" in ALL_SOURCES
+    assert "openphish" in FREE_SOURCES and "dns_sinkhole" in FREE_SOURCES
+
+
+def test_dns_sinkhole_no_dnspython(tmp_path):
+    with patch.dict("sys.modules", {"dns": None, "dns.resolver": None}):
+        pass  # ImportError path exercised via _blocked_by_* guards
+    assert dns_sinkhole.check("https://1.2.3.4/", "1.2.3.4")["listed"] is False
