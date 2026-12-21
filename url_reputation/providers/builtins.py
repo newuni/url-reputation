@@ -74,7 +74,7 @@ def builtin_providers() -> dict[str, Provider]:
             "dns_sinkhole",
             dns_sinkhole.check,
             lambda: (
-                __import__("importlib.util", fromlist=["x"]).find_spec("dns.resolver") is not None
+                __import__("importlib.util", fromlist=["x"]).find_spec("dns") is not None
             ),
             max_concurrency=10,
         ),
