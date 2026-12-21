@@ -51,7 +51,7 @@ def main() -> None:
     parser.add_argument(
         "--sources",
         "-s",
-        help="Comma-separated list of sources (default: all available)",
+        help="Comma-separated list of sources (default: keyless FREE_SOURCES only)",
         default=None,
     )
     parser.add_argument(
