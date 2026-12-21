@@ -31,3 +31,46 @@ def test_history_retention(tmp_path: Path):
     assert c.get_latest_snapshot("ex.com")["risk_score"] == 24
     with sqlite3.connect(c.path) as con:
         assert con.execute("SELECT COUNT(*) FROM scan_history").fetchone()[0] == 20
+
+
+def test_markdown_diff_render():
+    from url_reputation.markdown import to_markdown_single
+
+    out = to_markdown_single(
+        {
+            "indicator": {
+                "input": "ex.com",
+                "type": "domain",
+                "canonical": "ex.com",
+                "domain": "ex.com",
+            },
+            "verdict": "CLEAN",
+            "risk_score": 0,
+            "checked_at": "t",
+            "sources": [],
+            "diff": {
+                "has_previous": True,
+                "previous_checked_at": "old",
+                "previous_risk_score": 10,
+                "score_delta": -10,
+                "previous_verdict": "LOW_RISK",
+                "verdict_changed": True,
+                "newly_listed": [],
+                "delisted": ["dnsbl"],
+            },
+        }
+    )
+    assert "## Diff" in out and "delisted" in out.lower()
+
+
+def test_migration_old_cache(tmp_path: Path):
+    import sqlite3
+
+    p = tmp_path / "old.sqlite"
+    with sqlite3.connect(p) as con:
+        con.execute(
+            "CREATE TABLE cache (key TEXT PRIMARY KEY, value TEXT NOT NULL, created_at REAL NOT NULL, updated_at REAL NOT NULL)"
+        )
+        con.commit()
+    c = Cache(str(p))
+    assert c.get_latest_snapshot("ex.com") is None
