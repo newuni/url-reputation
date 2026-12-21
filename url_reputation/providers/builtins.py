@@ -9,8 +9,10 @@ from typing import Any
 from ..sources import (
     abuseipdb,
     alienvault_otx,
+    dns_sinkhole,
     dnsbl,
     ipqualityscore,
+    openphish,
     phishtank,
     safebrowsing,
     threatfox,
@@ -58,6 +60,8 @@ def builtin_providers() -> dict[str, Provider]:
         "urlhaus": _FnProvider("urlhaus", urlhaus.check, max_concurrency=10),
         "phishtank": _FnProvider("phishtank", phishtank.check, max_concurrency=10),
         "dnsbl": _FnProvider("dnsbl", dnsbl.check, max_concurrency=10),
+        "openphish": _FnProvider("openphish", openphish.check, max_concurrency=10),
+        "dns_sinkhole": _FnProvider("dns_sinkhole", dns_sinkhole.check, max_concurrency=10),
         "alienvault_otx": _FnProvider("alienvault_otx", alienvault_otx.check, max_concurrency=5),
         # API key required
         "virustotal": _FnProvider(

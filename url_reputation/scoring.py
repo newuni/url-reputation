@@ -37,6 +37,8 @@ DEFAULT_PROVIDER_WEIGHTS: dict[str, float] = {
     "urlhaus": 1.0,
     "phishtank": 1.0,
     "dnsbl": 1.0,
+    "openphish": 1.0,
+    "dns_sinkhole": 1.0,
     "safebrowsing": 1.0,
     "abuseipdb": 1.0,
     "urlscan": 1.0,
@@ -243,6 +245,28 @@ def aggregate_risk_score(
                 weights=weights,
                 reason="DNSBL listing (spam/suspicious)",
                 evidence={},
+            )
+
+        elif provider == "openphish" and bool(payload.get("listed")):
+            _add_contribution(
+                contribs,
+                rule_id="provider.openphish.listed",
+                provider="openphish",
+                points=THREAT_WEIGHTS["phishing"],
+                weights=weights,
+                reason="OpenPhish listing (phishing)",
+                evidence={},
+            )
+
+        elif provider == "dns_sinkhole" and bool(payload.get("listed")):
+            _add_contribution(
+                contribs,
+                rule_id="provider.dns_sinkhole.listed",
+                provider="dns_sinkhole",
+                points=THREAT_WEIGHTS["malware"],
+                weights=weights,
+                reason="DNS sinkhole block (Quad9/Cloudflare)",
+                evidence={"blocked_by": payload.get("details", {}).get("blocked_by")},
             )
 
         elif provider == "safebrowsing" and payload.get("threats"):

@@ -7,8 +7,8 @@ for older environments, but development, CI coverage, releases, and Docker image
 
 ## Features
 
-- **10 reputation sources**: VirusTotal, URLScan.io, Google Safe Browsing, AbuseIPDB, URLhaus, PhishTank/OpenPhish, DNSBL, AlienVault OTX, IPQualityScore, ThreatFox
-- **Works without API keys**: Free sources (URLhaus, OpenPhish, DNSBL, AlienVault OTX) always available
+- **12 reputation sources**: VirusTotal, URLScan.io, Google Safe Browsing, AbuseIPDB, URLhaus, PhishTank, OpenPhish, DNSBL, DNS Sinkhole (Quad9/Cloudflare), AlienVault OTX, IPQualityScore, ThreatFox
+- **Works without API keys**: Free sources (URLhaus, OpenPhish, DNSBL, DNS Sinkhole, AlienVault OTX) always available
 - **Parallel checking**: Fast concurrent checks across all sources
 - **Aggregated risk score**: 0-100 score with verdict (CLEAN, LOW_RISK, MEDIUM_RISK, HIGH_RISK)
 - **Explainable scoring**: `score_breakdown[]` + `reasons[]` (optional provider weights via `URL_REPUTATION_PROVIDER_WEIGHTS`)
@@ -622,6 +622,8 @@ These sources work without any API key:
 | URLhaus | Malware URLs | Every 5 min | [urlhaus.abuse.ch](https://urlhaus.abuse.ch/) |
 | OpenPhish | Phishing URLs | Hourly | [openphish.com](https://openphish.com/) |
 | DNSBL | Spam/malware domains | Real-time | [spamhaus.org](https://www.spamhaus.org/) / [surbl.org](https://surbl.org/) |
+| OpenPhish | Phishing feed, disk cache TTL 6h, privacy profile | Every 6h | [openphish.com](https://openphish.com/) |
+| DNS Sinkhole | Quad9 differential + Cloudflare Security, requires `[full]` (dnspython), excluded from `privacy` | Real-time | [quad9.net](https://quad9.net/) / [cloudflare.com](https://www.cloudflare.com/) |
 | AlienVault OTX | Threat intel, pulses | Real-time | [otx.alienvault.com](https://otx.alienvault.com/) |
 
 ## Python API
