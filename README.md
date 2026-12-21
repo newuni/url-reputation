@@ -644,9 +644,25 @@ for r in results:
 result = check_url_reputation("https://example.com", sources=["urlhaus", "dnsbl"], timeout=15)
 ```
 
-## As a Clawdbot Skill
+## As an Agent Skill
 
-Copy or symlink this folder to your Clawdbot skills directory to use it as an agent skill.
+This repo ships an [AgentSkills](https://agentskills.io) skill at
+[`.agents/skills/url-reputation/SKILL.md`](.agents/skills/url-reputation/SKILL.md)
+(a `name` + `description` frontmatter, then instructions). It is agent-agnostic:
+copy or symlink that one folder into any skills root your agent scans:
+
+| Agent | Project root | User root |
+| --- | --- | --- |
+| Codex / Cursor / Copilot | `.agents/skills/` | `~/.agents/skills/` |
+| OpenClaw | `skills/` (workspace) | `~/.openclaw/skills/` |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| OpenCode | `.opencode/skills/` | `~/.config/opencode/skills/` |
+
+```bash
+# Project-local (any agent above)
+ln -s "$PWD/.agents/skills/url-reputation" .agents/skills/url-reputation
+# or, user-wide: copy the folder to ~/.agents/skills/url-reputation
+```
 
 ## Running Tests
 
@@ -731,26 +747,27 @@ See detailed comparison: `docs/performance/provider_comparison.md`
 
 ## Roadmap
 
-### 🧭 Next ideas
+### Shipped
 
-**Low difficulty (do first)**
+- `analysis_stats` summary (harmless/malicious/suspicious/undetected/timeout)
+- URL canonicalization transparency (submitted vs normalized value)
+- Local `FeedCache`, keyless sources (`OpenPhish`, `DNS Sinkhole` Quad9/Cloudflare, `URLScan` search), keyless default run
 
-- [x] Add `analysis_stats` summary (harmless/malicious/suspicious/undetected/timeout) similar to VT-style per-engine aggregation
-- [x] Add URL canonicalization transparency in UI/API (show submitted value vs normalized canonical value)
+### Next (keyless, CLI-first)
 
-**Medium difficulty**
+- Source freshness & confidence metadata (`fetched_at`, `from_cache`, `stale`, signal specificity)
+- IOC export: `CSV` and lightweight `STIX 2.1` bundle (today: `pretty`, `json`, `ndjson`, `sarif`, `markdown`, `html`; `ndjson` already covers JSONL)
+- Historical re-scan diff backed by `cache.sqlite` (today: key overwrite, no history)
+- Benign/allowlist scoring support (e.g. local `Tranco` feed via `FeedCache`)
 
-- [ ] Configurable screenshot storage/retention policy
-- [ ] UI thumbnails and gallery mode for screenshots
-- [ ] Add source confidence/freshness metadata (last-updated, cache age, provider latency) to help explain verdict quality
-- [ ] Historical re-scan diff view (what changed since last check)
-- [ ] IOC export formats (`STIX 2.1`, CSV, JSONL) for SIEM/SOAR pipelines
+### Later (optional / advanced)
 
-**High difficulty (later)**
+- Shared per-provider rate-limit/backoff layer + optional `thorough` adapters (e.g. Hybrid Analysis)
+- Lightweight relationship export (`URL -> domain -> IP -> redirects` in JSON/DOT)
 
-- [ ] Add optional relationship enrichment graph (redirect chain, final URL, outgoing links, related domains/IPs)
-- [ ] Expand provider adapters (e.g., Cisco Talos, Quad9, Cloudflare Gateway, OpenPhish premium, etc.) behind feature flags + per-provider rate-limit metadata
-- [ ] Optional browser-side JS challenge simulation for better phishing landing detection
+### Non-goals
+
+- Screenshot storage/retention pipelines, gallery UI, and headless JS challenge simulation (CLI-first and lightweight for `uvx`; `web/` is an optional legacy prototype, last touched in `v1.11.1`)
 
 Contributions welcome! 🐙
 
