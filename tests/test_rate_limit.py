@@ -1,5 +1,5 @@
 import unittest
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from url_reputation.providers.base import Provider, ProviderContext
 from url_reputation.rate_limit import RateLimitInfo, parse_rate_limit_info
@@ -14,12 +14,12 @@ class _DummyProvider(Provider):
 
 class TestRateLimitParsing(unittest.TestCase):
     def test_missing_headers_returns_none(self):
-        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=UTC)
         info = parse_rate_limit_info("x", {"Content-Type": "application/json"}, now=now)
         self.assertIsNone(info)
 
     def test_github_x_ratelimit_epoch_seconds(self):
-        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=UTC)
         reset_epoch = int(now.timestamp()) + 60
         headers = {
             "X-RateLimit-Limit": "5000",
@@ -33,35 +33,35 @@ class TestRateLimitParsing(unittest.TestCase):
 
         self.assertEqual(info.limit, 5000)
         self.assertEqual(info.remaining, 4999)
-        self.assertEqual(info.reset_at, datetime.fromtimestamp(reset_epoch, tz=timezone.utc))
+        self.assertEqual(info.reset_at, datetime.fromtimestamp(reset_epoch, tz=UTC))
         self.assertEqual(info.reset_in_ms, 60_000)
         self.assertIsNone(info.retry_after_ms)
         self.assertIn("X-RateLimit-Reset", info.raw)
 
     def test_retry_after_seconds(self):
-        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=UTC)
         headers = {"Retry-After": "120"}
 
         info = parse_rate_limit_info("x", headers, now=now)
         assert info is not None
 
         self.assertEqual(info.retry_after_ms, 120_000)
-        self.assertEqual(info.reset_at, datetime(2026, 2, 18, 12, 2, 0, tzinfo=timezone.utc))
+        self.assertEqual(info.reset_at, datetime(2026, 2, 18, 12, 2, 0, tzinfo=UTC))
         self.assertEqual(info.reset_in_ms, 120_000)
         self.assertIn("Retry-After", info.raw)
 
     def test_retry_after_http_date(self):
-        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=UTC)
         headers = {"Retry-After": "Wed, 18 Feb 2026 12:02:00 GMT"}
 
         info = parse_rate_limit_info("x", headers, now=now)
         assert info is not None
 
         self.assertEqual(info.retry_after_ms, 120_000)
-        self.assertEqual(info.reset_at, datetime(2026, 2, 18, 12, 2, 0, tzinfo=timezone.utc))
+        self.assertEqual(info.reset_at, datetime(2026, 2, 18, 12, 2, 0, tzinfo=UTC))
 
     def test_bad_values_do_not_crash_and_capture_raw(self):
-        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=timezone.utc)
+        now = datetime(2026, 2, 18, 12, 0, 0, tzinfo=UTC)
         headers = {"Retry-After": "not-a-date"}
 
         info = parse_rate_limit_info("x", headers, now=now)

@@ -2,7 +2,7 @@
 
 Multi-source URL/domain security analysis with aggregated risk scoring.
 
-Recommended runtime: **Python 3.14**. The package keeps compatibility with Python 3.9+
+Recommended runtime: **Python 3.14**. The package keeps compatibility with Python 3.11+
 for older environments, but development, CI coverage, releases, and Docker images target 3.14.
 
 ## Features
@@ -439,30 +439,30 @@ Verify the signature on your server to ensure the request is authentic.
 ```python
 import hmac, hashlib, time
 
+
 def verify_webhook(payload: bytes, signature: str, timestamp: str, secret: str) -> bool:
     # Check timestamp (max 5 min old)
     if abs(time.time() - int(timestamp)) > 300:
         return False
-    
+
     # Verify signature
     message = f"{timestamp}.{payload.decode()}"
-    expected = "sha256=" + hmac.new(
-        secret.encode(), message.encode(), hashlib.sha256
-    ).hexdigest()
-    
+    expected = "sha256=" + hmac.new(secret.encode(), message.encode(), hashlib.sha256).hexdigest()
+
     return hmac.compare_digest(signature, expected)
 
+
 # Flask example
-@app.route('/webhook', methods=['POST'])
+@app.route("/webhook", methods=["POST"])
 def webhook():
     if not verify_webhook(
         request.data,
-        request.headers.get('X-Signature-256', ''),
-        request.headers.get('X-Timestamp', ''),
-        'your-secret'
+        request.headers.get("X-Signature-256", ""),
+        request.headers.get("X-Timestamp", ""),
+        "your-secret",
     ):
-        return 'Unauthorized', 401
-    
+        return "Unauthorized", 401
+
     data = request.json
     # Process webhook...
 ```
@@ -634,22 +634,14 @@ result = check_url_reputation("https://example.com")
 print(f"Verdict: {result['verdict']} ({result['risk_score']}/100)")
 
 # Batch processing
-urls = [
-    "https://google.com",
-    "https://wikipedia.org",
-    "https://suspicious-site.com"
-]
+urls = ["https://google.com", "https://wikipedia.org", "https://suspicious-site.com"]
 results = check_urls_batch(urls, max_workers=5)
 
 for r in results:
     print(f"{r['verdict']}: {r['url']}")
 
 # With specific sources
-result = check_url_reputation(
-    "https://example.com",
-    sources=["urlhaus", "dnsbl"],
-    timeout=15
-)
+result = check_url_reputation("https://example.com", sources=["urlhaus", "dnsbl"], timeout=15)
 ```
 
 ## As a Clawdbot Skill

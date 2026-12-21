@@ -13,7 +13,7 @@ result = await check_url_reputation(
     "https://example.com",
     providers=["urlhaus", "dnsbl"],  # Optional: specific providers
     cache_path="/tmp/cache.sqlite",  # Optional: enable caching
-    cache_ttl=3600,                   # Optional: TTL in seconds
+    cache_ttl=3600,  # Optional: TTL in seconds
 )
 ```
 
@@ -34,12 +34,12 @@ result = await check_url_reputation(
         "input": "https://example.com",
         "type": "url",
         "canonical": "https://example.com",
-        "domain": "example.com"
+        "domain": "example.com",
     },
     "verdict": "CLEAN",  # CLEAN | LOW_RISK | MEDIUM_RISK | HIGH_RISK | ERROR
-    "risk_score": 0,     # 0-100
-    "sources": [...],    # Per-provider results
-    "enrichment": {...}, # Optional enrichment data
+    "risk_score": 0,  # 0-100
+    "sources": [...],  # Per-provider results
+    "enrichment": {...},  # Optional enrichment data
     "checked_at": "2024-01-15T10:30:00",
 }
 ```
