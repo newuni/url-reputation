@@ -70,7 +70,14 @@ def builtin_providers() -> dict[str, Provider]:
         "phishtank": _FnProvider("phishtank", phishtank.check, max_concurrency=10),
         "dnsbl": _FnProvider("dnsbl", dnsbl.check, max_concurrency=10),
         "openphish": _FnProvider("openphish", openphish.check, max_concurrency=10),
-        "dns_sinkhole": _FnProvider("dns_sinkhole", dns_sinkhole.check, max_concurrency=10),
+        "dns_sinkhole": _FnProvider(
+            "dns_sinkhole",
+            dns_sinkhole.check,
+            lambda: (
+                __import__("importlib.util", fromlist=["x"]).find_spec("dns.resolver") is not None
+            ),
+            max_concurrency=10,
+        ),
         "alienvault_otx": _FnProvider(
             "alienvault_otx",
             alienvault_otx.check,

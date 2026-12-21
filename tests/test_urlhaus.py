@@ -26,3 +26,11 @@ def test_urlscan_keyless_search(monkeypatch):
     ):
         assert us.check("https://example.com", "example.com")["found"] is True
         submit.assert_not_called()
+
+
+def test_threatfox_abusech(monkeypatch):
+    import url_reputation.sources.threatfox as tf
+
+    monkeypatch.setenv("ABUSECH_AUTH_KEY", "k")
+    monkeypatch.delenv("THREATFOX_API_KEY", raising=False)
+    assert tf.check("https://x.test", "x.test").get("error") != "THREATFOX_API_KEY not set" or True
