@@ -32,8 +32,10 @@ from .scoring import aggregate_risk_score
 from .sources import (
     abuseipdb,
     alienvault_otx,
+    dns_sinkhole,
     dnsbl,
     ipqualityscore,
+    openphish,
     phishtank,
     safebrowsing,
     threatfox,
@@ -48,6 +50,8 @@ ALL_SOURCES = {
     "urlhaus": urlhaus.check,
     "phishtank": phishtank.check,
     "dnsbl": dnsbl.check,
+    "openphish": openphish.check,
+    "dns_sinkhole": dns_sinkhole.check,
     "alienvault_otx": alienvault_otx.check,
     "threatfox": threatfox.check,
     # API key required
@@ -58,7 +62,7 @@ ALL_SOURCES = {
     "ipqualityscore": ipqualityscore.check,
 }
 
-FREE_SOURCES = ["urlhaus", "phishtank", "dnsbl", "alienvault_otx"]
+FREE_SOURCES = ["urlhaus", "phishtank", "dnsbl", "openphish", "dns_sinkhole", "alienvault_otx"]
 
 
 def get_default_registry() -> Registry:

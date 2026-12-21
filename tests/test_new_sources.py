@@ -37,3 +37,45 @@ def test_feed_cache_stale_on_error(tmp_path):
     with patch("urllib.request.urlopen", side_effect=RuntimeError("net")):
         snap = cache.get_feed("openphish", openphish.FEED_URL, ttl_seconds=0)
     assert snap.stale is True and "https://a.test" in snap.lines
+
+
+def test_openphish_normalize():
+    assert openphish.normalize_url("HTTP://EXAMPLE.COM/") == "http://example.com"
+    assert openphish.normalize_url("https://example.com/a#frag") == "https://example.com/a"
+
+
+def test_dns_sinkhole_benign_single_query():
+    with (
+        patch.object(dns_sinkhole, "_blocked_by_quad9", return_value=False),
+        patch.object(dns_sinkhole, "_blocked_by_cloudflare", return_value=False),
+    ):
+        assert dns_sinkhole.check("https://example.com/", "example.com")["listed"] is False
+
+
+def test_dns_sinkhole_both_block():
+    with (
+        patch.object(dns_sinkhole, "_blocked_by_quad9", return_value=True),
+        patch.object(dns_sinkhole, "_blocked_by_cloudflare", return_value=True),
+    ):
+        assert dns_sinkhole.check("https://x.test/", "x.test")["details"]["blocked_by"] == [
+            "quad9",
+            "cloudflare",
+        ]
+
+
+def test_feed_cache_corrupt_meta(tmp_path):
+    (tmp_path / "openphish.meta.json").write_text("{bad")
+    cache = FeedCache(tmp_path)
+    assert cache._load("openphish") is None
+
+
+def test_profiles_privacy_excludes_sinkhole():
+    from url_reputation.profiles import PROFILES
+
+    assert "openphish" in PROFILES["privacy"].providers
+    assert "dns_sinkhole" not in PROFILES["privacy"].providers
+    assert (
+        "dns_sinkhole" in PROFILES["free"].providers
+        if False
+        else "dns_sinkhole" in PROFILES["free"].providers
+    )

@@ -263,7 +263,7 @@ def aggregate_risk_score(
                 contribs,
                 rule_id="provider.dns_sinkhole.listed",
                 provider="dns_sinkhole",
-                points=THREAT_WEIGHTS["spam"],
+                points=THREAT_WEIGHTS["malware"],
                 weights=weights,
                 reason="DNS sinkhole block (Quad9/Cloudflare)",
                 evidence={"blocked_by": payload.get("details", {}).get("blocked_by")},
