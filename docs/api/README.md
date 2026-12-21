@@ -101,12 +101,12 @@ Individual provider result.
 
 ### Built-in Providers
 
-- `urlhaus` - Malware URLs (no API key)
+- `urlhaus` - Malware URLs (Auth-Key required)
 - `dnsbl` - DNS blocklists (no API key)
-- `phishtank` - Phishing database (no API key)
-- `otx` - AlienVault OTX (optional API key)
+- `phishtank` - Phishing database (manual only, `--sources phishtank`)
+- `otx` - AlienVault OTX (`OTX_API_KEY` required)
 - `virustotal` - Multi-engine (API key required)
-- `urlscan` - Website scanning (API key required)
+- `urlscan` - Website scanning (keyless search, `URLSCAN_API_KEY` optional)
 - `google_safebrowsing` - Google API (API key required)
 
 ## CLI Reference

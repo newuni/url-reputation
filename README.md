@@ -8,7 +8,7 @@ for older environments, but development, CI coverage, releases, and Docker image
 ## Features
 
 - **12 reputation sources**: VirusTotal, URLScan.io, Google Safe Browsing, AbuseIPDB, URLhaus, PhishTank, OpenPhish, DNSBL, DNS Sinkhole (Quad9/Cloudflare), AlienVault OTX, IPQualityScore, ThreatFox
-- **Works without API keys**: Free sources (URLhaus, OpenPhish, DNSBL, DNS Sinkhole, AlienVault OTX) always available
+- **Works without API keys**: Normal runs use only keyless sources (OpenPhish, DNSBL, URLScan keyless search, DNS Sinkhole with `[full]`); keyed sources only via `--profile thorough` (with env var) or `--sources`
 - **Parallel checking**: Fast concurrent checks across all sources
 - **Aggregated risk score**: 0-100 score with verdict (CLEAN, LOW_RISK, MEDIUM_RISK, HIGH_RISK)
 - **Explainable scoring**: `score_breakdown[]` + `reasons[]` (optional provider weights via `URL_REPUTATION_PROVIDER_WEIGHTS`)
@@ -199,8 +199,8 @@ Domain: google.com
 
 📋 Source Results:
 --------------------------------------------------
-  urlhaus: ✅ Clean
-  phishtank: ✅ Clean
+  openphish: ✅ Clean
+  dns_sinkhole: ✅ Clean
   dnsbl: ✅ Clean
 
 ⏱️  Checked at: 2026-01-20T19:13:22.562378+00:00
@@ -619,12 +619,10 @@ These sources work without any API key:
 
 | Source | Data | Update Frequency | Website |
 |--------|------|------------------|---------|
-| URLhaus | Malware URLs | Every 5 min | [urlhaus.abuse.ch](https://urlhaus.abuse.ch/) |
-| OpenPhish | Phishing URLs | Hourly | [openphish.com](https://openphish.com/) |
 | DNSBL | Spam/malware domains | Real-time | [spamhaus.org](https://www.spamhaus.org/) / [surbl.org](https://surbl.org/) |
 | OpenPhish | Phishing feed, disk cache TTL 6h, privacy profile | Every 6h | [openphish.com](https://openphish.com/) |
 | DNS Sinkhole | Quad9 differential + Cloudflare Security, requires `[full]` (dnspython), excluded from `privacy` | Real-time | [quad9.net](https://quad9.net/) / [cloudflare.com](https://www.cloudflare.com/) |
-| AlienVault OTX | Threat intel, pulses | Real-time | [otx.alienvault.com](https://otx.alienvault.com/) |
+| URLScan.io | Keyless search, free/fast | Real-time | [urlscan.io](https://urlscan.io/) |
 
 ## Python API
 
@@ -718,15 +716,15 @@ Run `python scripts/profile_memory.py` for detailed profiling.
 | VirusTotal | ~300ms | 4/min free, 1k/day paid | $10 | ✅ |
 | URLScan.io | ~500ms | 5k/day free | $0-20 | ✅ |
 | Google Safe Browsing | ~100ms | 10k/day free | $0* | ✅ |
-| URLhaus | ~150ms | Unlimited | Free | ❌ |
+| URLhaus | ~150ms | Auth-Key required | Free | ❌ |
 | DNSBL | ~50ms | Unlimited | Free | ❌ |
-| AlienVault OTX | ~200ms | Unlimited | Free | Optional |
+| AlienVault OTX | ~200ms | OTX_API_KEY required | Free | Optional |
 
 *Google Safe Browsing has free tier only
 
 **Budget Recommendations:**
-- **Low (Free)**: URLhaus, DNSBL, AlienVault OTX, PhishTank
-- **Medium (Free + Some Paid)**: Add Google Safe Browsing, URLScan.io
+- **Low (Free)**: OpenPhish, DNSBL, URLScan (keyless), DNS Sinkhole (`[full]`)
+- **Medium (Free + Some Paid)**: Add Google Safe Browsing, URLScan.io (key)
 - **High (Premium)**: Include VirusTotal, IPQualityScore, ThreatFox
 
 See detailed comparison: `docs/performance/provider_comparison.md`
