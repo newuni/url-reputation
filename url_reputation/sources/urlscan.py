@@ -22,7 +22,7 @@ def check(url: str, domain: str, timeout: int = 30) -> dict:
     """
     api_key = os.getenv("URLSCAN_API_KEY")
     # Keyless: read-only search only, never submit
-    search_result = _search_url(url, api_key, timeout)
+    search_result = _search_url(url if api_key else domain, api_key, timeout)
     if not api_key:
         return search_result
 
