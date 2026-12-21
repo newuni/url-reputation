@@ -357,8 +357,8 @@ class TestApiKeyFiltering(unittest.TestCase):
         self.assertIn("phishtank", source_names)
         self.assertIn("dnsbl", source_names)
         self.assertIn("alienvault_otx", source_names)
+        self.assertIn("urlscan", source_names)
         self.assertNotIn("virustotal", source_names)
-        self.assertNotIn("urlscan", source_names)
 
     @patch.dict("os.environ", {"VIRUSTOTAL_API_KEY": "test-key"})
     def test_virustotal_with_key(self):
