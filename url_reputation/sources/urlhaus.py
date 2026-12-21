@@ -35,7 +35,8 @@ def _post(endpoint: str, payload: dict, timeout: int) -> dict:
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode())
+        data: dict = json.loads(response.read().decode())
+        return data
 
 
 def check(url: str, domain: str, timeout: int = 30) -> dict:
