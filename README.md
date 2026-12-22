@@ -5,6 +5,26 @@ Multi-source URL/domain security analysis with aggregated risk scoring.
 Recommended runtime: **Python 3.14**. The package keeps compatibility with Python 3.11+
 for older environments, but development, CI coverage, releases, and Docker images target 3.14.
 
+## Table of Contents
+
+- [Features](#features)
+- [Quick Start](#quick-start)
+- [Development](#development)
+- [Docker Deployment](#docker-deployment)
+- [Basic Usage (normal)](#basic-usage-normal)
+- [Advanced Usage](#advanced-usage)
+- [API Keys (Optional)](#api-keys-optional)
+- [Free Sources (No API Key Needed)](#free-sources-no-api-key-needed)
+- [Python API](#python-api)
+- [As an Agent Skill](#as-an-agent-skill)
+- [Running Tests](#running-tests)
+- [Performance Benchmarks](#performance-benchmarks)
+- [Provider Comparison](#provider-comparison)
+- [Roadmap](#roadmap)
+- [Third-Party Services & Trademarks](#third-party-services--trademarks)
+- [Responsible Use](#responsible-use)
+- [License](#license)
+
 ## Features
 
 - **12 reputation sources**: VirusTotal, URLScan.io, Google Safe Browsing, AbuseIPDB, URLhaus, PhishTank, OpenPhish, DNSBL, DNS Sinkhole (Quad9/Cloudflare), AlienVault OTX, IPQualityScore, ThreatFox

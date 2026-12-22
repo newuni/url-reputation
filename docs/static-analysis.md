@@ -8,7 +8,7 @@ We use the most common modern Python combo:
 ## Run locally (recommended via dev container)
 
 ```bash
-cd /root/clawd/skills/url-reputation
+cd url-reputation  # repo root
 
 docker build -t url-reputation-dev -f web/Dockerfile.dev .
 
