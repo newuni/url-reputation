@@ -711,7 +711,6 @@ python scripts/run_benchmarks.py --output-dir results/
 | `fast` | 3-4 | ~150ms | ~500 ops/s | General use |
 | `thorough` | 8-10 | ~400ms | ~200 ops/s | Maximum coverage |
 
-![Performance Chart](docs/performance/profile_comparison.png)
 
 ### Memory Usage
 
@@ -743,7 +742,6 @@ Run `python scripts/profile_memory.py` for detailed profiling.
 - **Medium (Free + Some Paid)**: Add Google Safe Browsing, URLScan.io (key)
 - **High (Premium)**: Include VirusTotal, IPQualityScore, ThreatFox
 
-See detailed comparison: `docs/performance/provider_comparison.md`
 
 ## Roadmap
 
@@ -758,9 +756,6 @@ See detailed comparison: `docs/performance/provider_comparison.md`
 
 ### Next (keyless, CLI-first)
 
-- Source freshness & confidence metadata (`fetched_at`, `from_cache`, `stale`, signal specificity)
-- IOC export: `CSV` and lightweight `STIX 2.1` bundle (today: `pretty`, `json`, `ndjson`, `sarif`, `markdown`, `html`; `ndjson` already covers JSONL)
-- Historical re-scan diff: `--diff` (forces fresh scan, compares against last `scan_history` snapshot in `cache.sqlite`, keeps last 20 per indicator)
 - Benign/allowlist scoring support (e.g. local `Tranco` feed via `FeedCache`)
 
 ### Later (optional / advanced)
